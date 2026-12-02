@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "Tv",
+    "name": "影视TV",
+    "link": "https://shaw.cc.cd/"
+  },
+  {
+    "icon": "Bell",
+    "name": "提醒",
+    "link": "https://remind.patr1ck.qzz.io/"
+  },
+  {
+    "icon": "File",
+    "name": "Enclosed",
+    "link": "https://file.1999.de5.net/"
+  },
+  {
+    "icon": "Server",
+    "name": "服务器",
+    "link": "https://oops.de5.net/"
+  },
+  {
+    "icon": "CompactDisc",
+    "name": "音乐",
+    "link": "https://pppatr1ck-music.static.hf.space/#/home/"
+  },
+  {
+    "icon": "Images",
+    "name": "图床",
+    "link": "https://img.oops.cloudns.org/"
+  }
+]
