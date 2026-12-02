@@ -50,9 +50,11 @@ const siteUrl = computed(() => {
 
 
     position: fixed;
-    top: 6%;
-    left: 0;
+    top: 1rem;
+    left: 0.75rem;
+    right: 0.75rem;
     text-align: center;
+    z-index: 10;
     transition: transform 0.3s;
     animation: fade 0.5s;
     &:active {
@@ -60,10 +62,6 @@ const siteUrl = computed(() => {
     }
     @media (min-width: 721px) {
       display: none;
-    }
-    @media (max-height: 720px) {
-      width: calc(100% + 6px);
-      top: 43.26px; // 721px * 0.06
     }
     @media (max-width: 390px) {
         width: 391px;

@@ -130,18 +130,22 @@ watch(
 );
 
 onMounted(() => {
-  // 自定义鼠标
-  cursorInit();
+  // 自定义鼠标（仅非触屏设备）
+  if (!("ontouchstart" in window)) {
+    cursorInit();
+  }
 
-  // 屏蔽右键
-  document.oncontextmenu = () => {
-    ElMessage({
-      message: "为了浏览体验，本站禁用右键",
-      grouping: true,
-      duration: 2000,
-    });
-    return false;
-  };
+  // 屏蔽右键（仅非触屏设备）
+  if (!("ontouchstart" in window)) {
+    document.oncontextmenu = () => {
+      ElMessage({
+        message: "为了浏览体验，本站禁用右键",
+        grouping: true,
+        duration: 2000,
+      });
+      return false;
+    };
+  }
 
   // 鼠标中键事件
   window.addEventListener("mousedown", (event) => {
@@ -190,7 +194,6 @@ onBeforeUnmount(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  transform: scale(1.2);
   transition: transform 0.3s;
   animation: fade-blur-main-in 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   animation-delay: 0.5s;
@@ -198,15 +201,18 @@ onBeforeUnmount(() => {
     width: 100%;
     height: 100vh;
     margin: 0 auto;
-    padding: 0 0.5vw;
+    padding: 0 0.5rem;
     .all {
       width: 100%;
       height: 100%;
       padding: 0 0.75rem;
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      @media (min-width: 721px) {
+        flex-direction: row;
+      }
     }
     .more {
       position: fixed;

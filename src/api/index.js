@@ -67,9 +67,9 @@ export const getWeather = async (key, city) => {
   return await res.json();
 };
 
-// 获取教书先生天气 API
-// https://api.oioweb.cn/doc/weather/GetWeather
+// 获取教书先生天气 API（备用，已失效，改用 wttr.in 免费无 Key 接口）
+// https://wttr.in/ 根据请求 IP 自动定位，返回 JSON
 export const getOtherWeather = async () => {
-  const res = await fetch("https://api.cenguigui.cn/api/WeatherInfo");
+  const res = await fetch("https://wttr.in/?format=j1");
   return await res.json();
 };
